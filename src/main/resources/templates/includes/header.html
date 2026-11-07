@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 공통 CSS / JavaScript -->
+    <th:block th:fragment="assets">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/sample.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+        <!-- <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+    </th:block>
+</head>
+<body>
+
+<!-- 공통 헤더 -->
+<div th:fragment="header">
+
+    <div class="jumbotron text-center" style="margin-bottom: 0">
+        <h1>Spring Board</h1>
+    </div>
+
+    <nav class="navbar navbar-expand-sm bg-secondary navbar-dark mb-3">
+        <div class="container">
+
+            <!-- 왼쪽 메뉴 -->
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="navbar-brand" th:href="@{/}">HOME</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="navbar-brand" th:href="@{/board/list}">BOARDLIST</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="navbar-brand" th:href="@{/board/insert}">BOARDINSERT</a>
+                </li>
+            </ul>
+
+            <!-- 오른쪽 메뉴 -->
+            <ul class="navbar-nav">
+
+                <!-- 로그인 전 -->
+                <th:block sec:authorize="isAnonymous()">
+                    <li class="nav-item">
+                        <a class="navbar-brand" th:href="@{/join}">회원가입</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="navbar-brand" th:href="@{/login}">로그인</a>
+                    </li>
+                </th:block>
+
+                <!-- 로그인 후 -->
+                <th:block sec:authorize="isAuthenticated()">
+                    <li class="nav-item">
+                        <a class="navbar-brand"
+                           th:href="@{/logout}"
+                           th:text="|로그아웃(${#authentication.principal.user.username})|">로그아웃</a>
+                    </li>
+
+                </th:block>
+
+            </ul>
+        </div>
+    </nav>
+
+</div>
+
+</body>
+</html>

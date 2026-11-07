@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>View</title>
+    <th:block th:replace="~{includes/header :: assets}"></th:block>
+</head>
+<body>
+
+<!-- 헤더 include -->
+<div th:replace="~{includes/header :: header}"></div>
+
+<div class="container">
+    <input type="hidden" name="num" id="num" th:value="${board.num}">
+    <th:block sec:authorize="isAuthenticated()">
+        <input type="hidden" id="loginId" th:value="${#authentication.principal.user.username}">
+    </th:block>
+    <table class="table table-hover">
+        <tr>
+            <th>글번호</th>
+            <td th:text="${board.num}"></td>
+            <th>조회수</th>
+            <td th:text="${board.hitcount}"></td>
+        </tr>
+        <tr>
+            <th>작성자</th>
+            <td th:text="${board.username}"></td>
+            <th>작성일</th>
+            <td th:text="${#temporals.format(board.regdate, 'yyyy-MM-dd')}"></td>
+        </tr>
+        <tr>
+            <th>제목</th>
+            <td colspan="3" th:text="${board.title}"></td>
+        </tr>
+        <tr>
+            <th>내용</th>
+            <td colspan="3" th:text="${board.content}"></td>
+        </tr>
+    </table>
+
+    <!-- 본인 게시글에만 수정 및 삭제 표시 -->
+
+    <th:block sec:authorize="isAuthenticated()">
+        <th:block th:if="${#authentication.principal.user.username == board.username}">
+            <button type="button" class="btn btn-primary"
+                    th:onclick="|location.href='@{/board/update/{num}(num=${board.num})}'|">수정
+            </button>
+            <button type="button" class="btn btn-danger" id="btnDelete">삭제</button>
+        </th:block>
+    </th:block>
+</div>
+
+<!-- 댓글 영역 -->
+<div class="container mt-3 commentContainer">
+    <label class="commentTit" for="msg">댓글(<span class="cntSpan"></span>)</label>
+    <div id="result"></div>
+
+    <!-- 로그인한 회원만 댓글 작성 -->
+    <th:block sec:authorize="${isAuthenticated()}">
+        <textarea class="form-control" id="msg" name="msg" placeholder="Content goes here" rows="5"></textarea>
+        <button type="button" class="btn btn-success btn-sm mt-3" id="btnComment">댓글 작성</button>
+    </th:block>
+
+</div>
+
+<!-- 푸터 include -->
+<div th:replace="~{includes/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>List</title>
+    <th:block th:replace="~{includes/header :: assets}"></th:block>
+</head>
+<body>
+
+<!-- 헤더 include -->
+<div th:replace="~{includes/header :: header}"></div>
+
+<div class="container">
+
+    <div class="container">
+        <span class="totalText">
+            총 <i th:text="${count}"></i>개의 글
+        </span>
+
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>번호</th>
+                <th>제목</th>
+                <th>작성자</th>
+                <th>작성일</th>
+                <th>조회수</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="board : ${boardList.content}">
+                <td th:text="${board.num}"></td>
+                <td>
+                    <a th:href="@{/board/view/{num}(num=${board.num})}" th:text="${board.title}"></a>
+                </td>
+                <td th:text="${board.user.username}"></td>
+                <td th:text="${#temporals.format(board.regDate, 'yyyy-MM-dd')}"></td>
+                <td th:text="${board.hitcount}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(boardList.content)}">
+                <td colspan="5" class="text-center">게시글이 없습니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <th:block th:if="${!#lists.isEmpty(boardList.content)}">
+        <div class="d-flex justify-content-between mt-5">
+            <form class="d-inline-flex" th:action="@{/board/list}" method="get" style="height: 30px; gap: 5px;">
+                <select class="form-select mr-1" id="field" name="field" style="height: 30px;">
+                    <option value="title">제목</option>
+                    <option value="content">내용</option>
+                </select>
+                <input type="text" class="form-control" id="word" name="word" style="height: 30px;">
+                <button type="submit" class="btn btn-success btn-sm" style="height: 30px;">Search</button>
+            </form>
+            <!-- 페이지네이션 -->
+            <ul class="pagination" style="justify-content: center;">
+                <!-- 이전 페이지 -->
+                <li class="page-item prev" th:if="${boardList.first == false}">
+                    <a class="page-link"
+                       th:href="@{/board/list?page={page}&field={field}&word={word}(page =${boardList.number-1},field=${field}, word=${word})}"></a>
+                </li>
+                <!-- 다음 페이지 -->
+                <li class="page-item next" th:if="${boardList.last == false}">
+                    <a class="page-link"
+                       th:href="@{/board/list?page={page}&field={field}&word={word}(page =${boardList.number+1},field=${field}, word=${word})}"></a>
+                </li>
+            </ul>
+
+        </div>
+    </th:block>
+</div>
+
+<!-- 푸터 include -->
+<div th:replace="~{includes/footer :: footer}"></div>
+
+</body>
+</html>

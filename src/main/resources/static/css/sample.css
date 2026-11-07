@@ -1,0 +1,90 @@
+
+.prev a, .next a {
+    width: 35px;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px;
+}
+
+.prev a {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24px' viewBox='0 -960 960 960' width='24px' fill='%23007bff'%3E%3Cpath d='M240-240v-480h80v480h-80Zm440 0L440-480l240-240 56 56-184 184 184 184-56 56Z'/%3E%3C/svg%3E");
+}
+
+.next a {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24px' viewBox='0 -960 960 960' width='24px' fill='%23007bff'%3E%3Cpath d='m280-240-56-56 184-184-184-184 56-56 240 240-240 240Zm360 0v-480h80v480h-80Z'/%3E%3C/svg%3E");
+}
+
+
+.totalText {
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 500;
+    color: #555;
+}
+
+.totalText > i {
+    color: #dc3545;
+    font-style: normal;
+}
+
+.commentContainer {
+    border-top: 1px solid #ccc;
+    padding-top: 1rem;
+}
+
+.commentContainer .commBox {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+}
+
+.commentContainer .commBox:first-child {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.commentContainer .commentTit {
+    color: #111;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.commentContainer .form-control {
+    resize: none;
+    height: 100px;
+}
+
+.commInfo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.commInfo .commId {
+    font-size: 14px;
+    color: #1837d3;
+    font-weight: 500;
+}
+
+.commInfo .commDate {
+    font-size: 12px;
+    color: #838282;
+}
+
+.commInfo .commDel {
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 5px;
+    background: #dc3545;
+    border-radius: 5px;
+    text-decoration: none !important;
+}
+
+
+.container, .container-sm {
+    max-width: 100% !important;
+}
